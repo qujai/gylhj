@@ -1,0 +1,67 @@
+.publish-page {
+  min-height: 100vh;
+  padding: 48rpx 36rpx 120rpx;
+  box-sizing: border-box;
+  background: #f7f9ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.publish-content {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.publish-grid {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.publish-grid .publish-item {
+  width: calc(50% - 14rpx);
+  box-sizing: border-box;
+  margin-right: 28rpx;
+  margin-bottom: 28rpx;
+}
+
+.publish-grid .publish-item:nth-child(2n) {
+  margin-right: 0;
+}
+
+.publish-grid .publish-item:nth-child(3) {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.publish-item {
+  background: #ffffff;
+  border-radius: 32rpx;
+  box-shadow: 0 18rpx 36rpx rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+  font-family: 'STKaiti', 'KaiTi', 'FangSong', serif;
+  color: #37160a;
+  padding: 42rpx 0;
+}
+
+.publish-item:active {
+  transform: scale(0.98);
+  transition: transform 0.15s ease;
+}
+
+.publish-icon t-icon {
+  color: #c13a32;
+}
+
+.publish-text {
+  font-size: 30rpx;
+  letter-spacing: 6rpx;
+}
+

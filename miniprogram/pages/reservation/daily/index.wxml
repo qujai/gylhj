@@ -1,0 +1,123 @@
+<view class="daily-page">
+  <t-navbar
+    left-arrow
+    fixed
+    placeholder
+    bind:left-click="onBack"
+    background="#C75A4E"
+    titleStyle="color: #ffffff"
+    title="日常预约"
+  ></t-navbar>
+
+
+  <scroll-view class="content" scroll-y>
+    <view class="section-card">
+      <view class="section-title">预约信息</view>
+      <view class="form-field">
+        <view class="field-label">姓名</view>
+        <t-input
+          value="{{form.name}}"
+          placeholder="请输入姓名"
+          clearable
+          bind:change="onFieldChange"
+          data-field="name"
+        ></t-input>
+      </view>
+      <view class="form-field">
+        <view class="field-label">电话号码</view>
+        <t-input
+          value="{{form.phone}}"
+          placeholder="请输入11位手机号"
+          type="number"
+          maxlength="11"
+          clearable
+          bind:change="onFieldChange"
+          data-field="phone"
+        ></t-input>
+      </view>
+      <view class="form-field">
+        <view class="field-label">预约事项</view>
+        <t-textarea
+          value="{{form.matter}}"
+          placeholder="请输入预约事项"
+          maxlength="200"
+          bind:change="onFieldChange"
+          data-field="matter"
+        ></t-textarea>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title">选择时间</view>
+      
+      <!-- 日历视图 -->
+      <view class="calendar-section">
+        <view class="calendar-header">
+          <view class="week-day" wx:for="{{weekDates}}" wx:key="date" wx:for-index="idx">
+            <view class="day-name">{{item.day}}</view>
+            <view 
+              class="day-date {{idx === selectedDateIndex ? 'selected' : ''}} {{!item.available ? 'disabled' : ''}}"
+              bindtap="onDateTap"
+              data-index="{{idx}}"
+            >
+              <text class="date-label">{{item.label}}</text>
+              <text class="date-hint" wx:if="{{item.available && idx === selectedDateIndex}}">可约</text>
+              <text class="date-hint" wx:elif="{{!item.available}}">-</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 当前选中日期显示 -->
+        <view class="selected-date-bar" wx:if="{{form.selectedDate}}">
+          <t-icon name="calendar" size="20"></t-icon>
+          <text>{{form.selectedDate}}</text>
+        </view>
+      </view>
+
+      <!-- 时间段列表 -->
+      <view class="time-slots-section">
+        <view class="slots-loading" wx:if="{{slotsLoading}}">加载中...</view>
+        <view class="time-slot-list" wx:else>
+          <view 
+            class="time-slot-item {{item.status === 'available' && form.selectedTimeSlot && form.selectedTimeSlot.id === item.id ? 'selected' : ''}} {{item.status === 'ended' ? 'ended' : ''}} {{item.status === 'full' ? 'full' : ''}}"
+            wx:for="{{timeSlots}}"
+            wx:key="id"
+            wx:for-index="idx"
+            bindtap="onTimeSlotTap"
+            data-index="{{idx}}"
+          >
+            <view class="slot-time">
+              <text class="time-range">{{item.start}}-{{item.end}}</text>
+              <view class="slot-remaining">
+                <text>余 {{item.remaining}}</text>
+              </view>
+            </view>
+            <view class="slot-end-time">{{item.end}}</view>
+            <view class="slot-action">
+              <t-button 
+                size="small" 
+                theme="{{item.status === 'available' && form.selectedTimeSlot && form.selectedTimeSlot.id === item.id ? 'primary' : 'default'}}"
+                variant="{{item.status === 'available' ? 'base' : 'outline'}}"
+                disabled="{{item.status !== 'available'}}"
+              >
+                <block wx:if="{{item.status === 'ended'}}">结束</block>
+                <block wx:elif="{{item.status === 'full'}}">已满</block>
+                <block wx:elif="{{item.status === 'available' && form.selectedTimeSlot && form.selectedTimeSlot.id === item.id}}">已选</block>
+                <block wx:else>选择</block>
+              </t-button>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="action-bar">
+    <t-button theme="primary" loading="{{submitting}}" bindtap="onSubmit" block>
+      提交预约
+    </t-button>
+  </view>
+
+  <t-toast id="daily-toast"></t-toast>
+</view>
+

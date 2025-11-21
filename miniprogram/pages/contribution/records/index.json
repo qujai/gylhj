@@ -1,0 +1,14 @@
+{
+  "navigationBarTitleText": "投稿记录",
+  "navigationBarBackgroundColor": "#C75A4E",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "enableShareAppMessage": true,
+  "enableShareTimeline": true,
+  "usingComponents": {
+    "t-tabs": "tdesign-miniprogram/tabs/tabs",
+    "t-tab-panel": "tdesign-miniprogram/tab-panel/tab-panel"
+  }
+}
+
+

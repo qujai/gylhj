@@ -1,0 +1,96 @@
+<view class="page">
+  <t-navbar
+    left-arrow
+    fixed
+    placeholder
+    bind:left-click="onBack"
+    background="#C75A4E"
+    titleStyle="color: #ffffff"
+  ></t-navbar>
+
+  <scroll-view class="content" scroll-y>
+    <view class="filter-tip" wx:if="{{filterPublisherId}}">
+      <view class="filter-tip__left">
+        <t-icon name="filter" size="16"></t-icon>
+        <text>当前查看：{{filterTitle || '指定预约'}}的用户预约</text>
+      </view>
+      <t-button size="small" variant="text" bindtap="onClearFilter">查看全部</t-button>
+    </view>
+
+    <block wx:if="{{loading}}">
+      <view class="loading">预约记录加载中...</view>
+    </block>
+    <block wx:elif="{{displayList.length}}">
+      <view
+        class="reservation-card"
+        wx:for="{{displayList}}"
+        wx:for-item="item"
+        wx:key="id"
+      >
+        <view class="card-header">
+          <view class="card-title">
+            <text>{{item.title}}</text>
+            <t-tag wx:if="{{item.type === 'emergency'}}" theme="warning" variant="light" size="small">紧急增项</t-tag>
+            <t-tag wx:elif="{{item.type === 'daily'}}" theme="primary" variant="light" size="small">常规预约</t-tag>
+          </view>
+          <t-tag theme="{{item.statusTheme}}" variant="light">{{item.statusText}}</t-tag>
+        </view>
+        <view class="card-meta cover" wx:if="{{item.cover}}">
+          <t-image src="{{item.cover}}" mode="aspectFill" style="width: 100%; height: 200rpx; border-radius: 16rpx;"></t-image>
+        </view>
+        <view class="card-meta">
+          <t-icon name="time" size="16"></t-icon>
+          <text>{{item.datetime}}</text>
+        </view>
+        <view class="card-meta" wx:if="{{item.type === 'daily' || item.type === 'emergency'}}">
+          <t-icon name="user" size="16"></t-icon>
+          <text>预约人：{{item.name}}</text>
+        </view>
+        <view class="card-meta" wx:if="{{item.type === 'daily' || item.type === 'emergency'}}">
+          <t-icon name="phone" size="16"></t-icon>
+          <text>联系电话：{{item.phone}}</text>
+        </view>
+        <view class="card-meta" wx:if="{{item.location && item.location !== '待定'}}">
+          <t-icon name="location" size="16"></t-icon>
+          <text>{{item.location}}</text>
+        </view>
+        <view class="card-meta" wx:if="{{item.slot}}">
+          <t-icon name="calendar" size="16"></t-icon>
+          <text wx:if="{{item.type === 'daily' || item.type === 'emergency'}}">预约时段：{{item.slot}}</text>
+          <text wx:else>{{item.slot}}</text>
+        </view>
+        <view class="card-meta" wx:if="{{item.people && item.people > 1}}">
+          <t-icon name="user" size="16"></t-icon>
+          <text>到场人数：{{item.people}}</text>
+        </view>
+        <view class="card-meta" wx:if="{{item.code && item.code !== '-'}}">
+          <t-icon name="qrcode" size="16"></t-icon>
+          <text>预约编号：{{item.code}}</text>
+        </view>
+
+        <view class="card-actions">
+          <t-button size="small" variant="outline" data-id="{{item.id}}" bindtap="onCancelReservation">取消预约</t-button>
+          <t-button
+            size="small"
+            theme="primary"
+            bindtap="onViewTicket"
+            data-id="{{item.id}}"
+            data-title="{{item.title}}"
+            data-datetime="{{item.datetime}}"
+            data-code="{{item.code}}"
+          >
+            查看凭证
+          </t-button>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="empty">
+        <t-empty description="暂无相关预约记录"></t-empty>
+      </view>
+    </block>
+  </scroll-view>
+
+  <t-toast id="reservation-list-toast"></t-toast>
+</view>
+

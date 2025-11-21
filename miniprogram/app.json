@@ -1,0 +1,34 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/notices/detail/index",
+    "pages/reservation/list/index",
+    "pages/reservation/portal/index",
+    "pages/reservation/daily/index",
+    "pages/reservation/certificate/index",
+    "pages/reservation/emergency/index",
+    "pages/reservation/settings/index",
+    "pages/contribution/menu/index",
+    "pages/contribution/index",
+    "pages/contribution/rewards/index",
+    "pages/contribution/records/index",
+    "pages/contribution/records/detail/index",
+    "pages/contribution/feedback/index",
+    "pages/management/feedback/index",
+    "pages/management/feedback/detail/index",
+    "pages/management/index",
+    "pages/publish/index",
+    "pages/publish/special/index",
+    "pages/publish/special/contributions/index",
+    "pages/publisher/index",
+    "pages/profile/index",
+    "pages/profile/edit/index"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "活动小程序",
+    "navigationBarBackgroundColor": "#C75A4E"
+  },
+  "componentFramework": "glass-easel",
+  "lazyCodeLoading": "requiredComponents"
+}

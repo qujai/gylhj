@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "反馈记录",
+  "navigationBarBackgroundColor": "#C75A4E",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "enableShareAppMessage": true,
+  "enableShareTimeline": true
+}
+

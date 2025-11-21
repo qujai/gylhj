@@ -1,0 +1,92 @@
+<view class="contributions-page">
+  <view class="export-section" wx:if="{{contributions.length && !loading}}">
+    <t-button theme="primary" bindtap="onExportAll" loading="{{exporting}}">
+      <t-icon name="download" size="18" slot="icon"></t-icon>
+      一键导出全部附件
+    </t-button>
+  </view>
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+  <block wx:elif="{{contributions.length}}">
+    <view class="contribution-list">
+      <view class="contribution-item" wx:for="{{contributions}}" wx:key="_id" bindtap="onContributionTap" data-id="{{item._id}}">
+        <view class="contribution-item__header">
+          <view class="contribution-item__title">{{item.title}}</view>
+          <view class="contribution-item__status" data-status="{{item.status}}">
+            {{item.statusText}}
+          </view>
+        </view>
+        <view class="contribution-item__meta">
+          <text class="contribution-item__author">{{item.name}}</text>
+          <text class="contribution-item__class">{{item.gradeClass}}</text>
+          <text class="contribution-item__phone">{{item.phone}}</text>
+        </view>
+        <view class="contribution-item__desc" wx:if="{{item.description}}">
+          {{item.description}}
+        </view>
+        <view class="contribution-item__footer">
+          <view class="contribution-item__time">
+            <t-icon name="time" size="16"></t-icon>
+            <text>{{item.createdAt}}</text>
+          </view>
+        </view>
+        <view class="contribution-item__files" wx:if="{{item.files && item.files.length}}">
+          <view class="files-title">附件列表：</view>
+          <view class="files-list">
+            <view 
+              class="file-item" 
+              wx:for="{{item.files}}" 
+              wx:for-item="file"
+              wx:key="fileID"
+              catchtap="onDownloadFile"
+              data-file-id="{{file.fileID}}"
+              data-file-name="{{file.name}}"
+              data-file-url="{{file.url}}"
+            >
+              <t-icon name="attachment" size="18"></t-icon>
+              <text class="file-name">{{file.name || '附件'}}</text>
+              <text class="file-size" wx:if="{{file.sizeMB}}">
+                ({{file.sizeMB}} MB)
+              </text>
+              <t-icon name="download" size="16" class="download-icon"></t-icon>
+            </view>
+          </view>
+        </view>
+        <view class="contribution-item__remark" wx:if="{{item.reviewerRemark}}">
+          <text class="remark-label">审核意见：</text>
+          <text class="remark-content">{{item.reviewerRemark}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="empty-wrapper">
+    <t-empty description="暂无投稿记录"></t-empty>
+  </view>
+  
+  <!-- 导出对话框 -->
+  <view class="export-dialog-mask" wx:if="{{exportDialogVisible}}" bindtap="onExportDialogClose">
+    <view class="export-dialog" catchtap="">
+      <view class="export-dialog__title">导出成功</view>
+      <view class="export-dialog__content">
+        <view class="export-info">
+          <text>共导出 {{exportContributionCount}} 条投稿记录，{{exportFileCount}} 个文件</text>
+        </view>
+        <view class="export-link-section">
+          <view class="export-link-label">下载链接（有效期2小时）：</view>
+          <view class="export-link-box">
+            <text class="export-link-text" selectable>{{exportDownloadURL}}</text>
+          </view>
+        </view>
+        <view class="export-tip">
+          <text>请复制链接到浏览器中打开下载压缩包</text>
+        </view>
+      </view>
+      <view class="export-dialog__actions">
+        <t-button theme="primary" bindtap="onCopyDownloadLink">复制链接</t-button>
+        <t-button bindtap="onExportDialogClose">关闭</t-button>
+      </view>
+    </view>
+  </view>
+
+  <t-toast id="contributions-toast"></t-toast>
+</view>
+

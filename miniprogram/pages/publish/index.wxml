@@ -1,0 +1,20 @@
+<view class="publish-page">
+  <view class="publish-content">
+    <view class="publish-grid">
+      <block wx:for="{{publishItems}}" wx:key="text">
+        <view
+          class="publish-item"
+          bindtap="onPublishItemTap"
+          data-url="{{item.url}}"
+          data-text="{{item.text}}"
+        >
+          <view class="publish-icon">
+            <t-icon name="{{item.icon}}" size="44"></t-icon>
+          </view>
+          <view class="publish-text">{{item.text}}</view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>
+

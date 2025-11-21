@@ -1,0 +1,75 @@
+<view class="menu-page">
+  <view class="menu-hero" wx:if="{{isAdmin}}">
+    <view class="hero-badge">云管理</view>
+    <view class="hero-title">高效管理预约与投稿</view>
+    <view class="hero-desc">发布通知 / 审核预约 / 查看反馈，一站式入口</view>
+    <view class="hero-tips">
+      <view class="hero-dot"></view>
+      <text>请确保账号拥有管理员权限，否则功能仅展示不开放</text>
+    </view>
+  </view>
+
+  <view wx:if="{{isAdmin}}">
+    <view class="menu-content">
+      <view class="menu-grid">
+        <block wx:for="{{menuItems}}" wx:key="text">
+          <view
+            class="menu-item"
+            bindtap="onMenuItemTap"
+            data-url="{{item.url}}"
+            data-text="{{item.text}}"
+            data-action="{{item.action}}"
+          >
+            <view class="menu-icon">
+              <t-icon name="{{item.icon}}" size="44"></t-icon>
+            </view>
+            <view class="menu-text">{{item.text}}</view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <view
+    wx:if="{{adminDialogVisible}}"
+    class="admin-mask"
+    catchtouchmove="noop"
+    bindtap="noop"
+  >
+    <view class="admin-dialog" catchtap="noop">
+      <view class="admin-dialog__title">管理员身份校验</view>
+      <view class="admin-dialog__field">
+        <view class="admin-dialog__label">账号</view>
+        <t-input
+          value="{{adminForm.account}}"
+          placeholder="请输入管理员账号"
+          data-field="account"
+          bind:input="onAdminFieldInput"
+          bind:change="onAdminFieldChange"
+        ></t-input>
+      </view>
+      <view class="admin-dialog__field">
+        <view class="admin-dialog__label">密码</view>
+        <t-input
+          value="{{adminForm.password}}"
+          placeholder="请输入管理员密码"
+          type="password"
+          data-field="password"
+          bind:input="onAdminFieldInput"
+          bind:change="onAdminFieldChange"
+        ></t-input>
+      </view>
+      <view wx:if="{{adminError}}" class="admin-dialog__error">{{adminError}}</view>
+      <view class="admin-dialog__actions">
+        <t-button size="small" variant="outline" bindtap="onAdminDialogCancel">取消</t-button>
+        <t-button size="small" theme="primary" loading="{{adminSubmitting}}" bindtap="onAdminDialogConfirm">
+          验证
+        </t-button>
+      </view>
+    </view>
+  </view>
+
+  <t-toast id="management-toast"></t-toast>
+</view>
+
+

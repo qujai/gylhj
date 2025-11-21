@@ -1,0 +1,53 @@
+<view class="portal-page">
+  <view class="portal-hero">
+    <view class="hero-badge">云预约</view>
+    <view class="hero-title">灵动预约，一键直达</view>
+    <view class="hero-desc">根据不同场景，选择更合适的预约方式</view>
+    <view class="hero-highlight">
+      <view class="highlight-dot"></view>
+      <text>如需帮助，可在下方选择预约记录查看进度</text>
+    </view>
+  </view>
+
+  <view class="portal-content">
+    <view class="portal-grid">
+      <block wx:for="{{portalItems}}" wx:key="text" wx:for-index="idx">
+        <view class="portal-item" bindtap="onItemTap" data-index="{{idx}}">
+          <view class="portal-icon">
+            <t-icon name="{{item.icon}}" size="56"></t-icon>
+          </view>
+          <view class="portal-tag" wx:if="{{item.tag}}">
+            <t-icon name="{{item.tagIcon || 'tips'}}" size="24"></t-icon>
+            <text>{{item.tag}}</text>
+          </view>
+          <view class="portal-text">
+            <view class="portal-title">{{item.text}}</view>
+            <view class="portal-desc">{{item.desc}}</view>
+          </view>
+          <view class="portal-shadow"></view>
+        </view>
+      </block>
+    </view>
+
+    <view class="portal-record">
+      <view class="portal-item record-card" bindtap="onRecordTap">
+        <view class="portal-icon">
+          <t-icon name="{{recordAction.icon}}" size="56"></t-icon>
+        </view>
+        <view class="portal-text">
+          <view class="portal-title">{{recordAction.text}}</view>
+          <view class="portal-desc">{{recordAction.desc}}</view>
+        </view>
+        <view class="portal-shadow"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="portal-footer">
+    <view class="footer-title">常见问题</view>
+    <view class="footer-desc">
+      如果预约遇到问题，可前往“预约记录”查看状态；如需修改信息，请联系工作人员。
+    </view>
+  </view>
+</view>
+

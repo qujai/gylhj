@@ -1,0 +1,14 @@
+{
+  "navigationBarTitleText": "云反馈",
+  "navigationBarBackgroundColor": "#C75A4E",
+  "navigationBarTextStyle": "white",
+  "enableShareAppMessage": true,
+  "enableShareTimeline": true,
+  "usingComponents": {
+    "t-input": "tdesign-miniprogram/input/input",
+    "t-textarea": "tdesign-miniprogram/textarea/textarea",
+    "t-button": "tdesign-miniprogram/button/button"
+  }
+}
+
+

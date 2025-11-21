@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "云投稿",
+  "navigationBarTextStyle": "white",
+  "navigationBarBackgroundColor": "#C75A4E",
+  "enableShareAppMessage": true,
+  "enableShareTimeline": true,
+  "usingComponents": {
+    "t-icon": "tdesign-miniprogram/icon/icon"
+  }
+}
+

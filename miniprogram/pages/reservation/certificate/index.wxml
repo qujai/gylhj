@@ -1,0 +1,42 @@
+<view class="certificate-page">
+  <t-navbar
+    left-arrow
+    fixed
+    placeholder
+    title="预约凭证"
+    background="#C75A4E"
+    titleStyle="color: #ffffff"
+    bind:left-click="onBack"
+  ></t-navbar>
+
+  <scroll-view class="content" scroll-y>
+    <view class="info-card">
+      <view class="title">{{title}}</view>
+      <view class="meta">
+        <t-icon name="time" size="16"></t-icon>
+        <text>{{datetime || '时间待定'}}</text>
+      </view>
+      <view class="meta">
+        <t-icon name="qrcode" size="16"></t-icon>
+        <text>预约编号：{{code}}</text>
+      </view>
+    </view>
+
+    <view class="qr-card">
+      <view class="qr-title">出示给管理员扫码核销</view>
+      <image
+        wx:if="{{qrImage}}"
+        class="qr-image"
+        mode="aspectFit"
+        src="{{qrImage}}"
+      ></image>
+      <view wx:elif="{{loading}}" class="qr-loading">二维码生成中...</view>
+      <view wx:else class="qr-loading">正在请求二维码...</view>
+      <view class="qr-code-text">凭证 ID：{{reservationId}}</view>
+      <t-button size="small" variant="outline" bindtap="onCopyCode">复制编号</t-button>
+    </view>
+  </scroll-view>
+
+  <t-toast id="certificate-toast"></t-toast>
+</view>
+

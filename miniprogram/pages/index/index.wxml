@@ -1,0 +1,250 @@
+<view class="page-wrapper">
+  <scroll-view class="page" scroll-y scroll-with-animation bindscroll="onScroll">
+    <t-navbar
+      fixed
+      placeholder
+      background="#C75A4E"
+      titleStyle="color: #ffffff"
+    ></t-navbar>
+
+    <view class="page-content">
+      <view class="share-mode-tip" wx:if="{{isShareMode}}">
+        <t-icon name="info-circle" size="28"></t-icon>
+        <view class="tip-text">
+          当前为朋友圈预览模式，部分交互暂不可用，请点击页面底部的“前往小程序”体验完整功能。
+        </view>
+      </view>
+
+      <t-notice-bar content="{{noticeBar.content}}" theme="success" marquee></t-notice-bar>
+
+      <view class="banner-card">
+        <t-skeleton loading="{{loading.banners}}" row-col="{{skeleton.banner}}">
+          <t-swiper
+            list="{{bannerImages}}"
+          height="160"
+            current="{{currentBanner}}"
+            navigation="{{swiperNavigation}}"
+            bind:change="onBannerChange"
+          ></t-swiper>
+        </t-skeleton>
+      </view>
+
+      <view class="quick-entry" wx:if="{{!isShareMode}}">
+        <view class="quick-entry__inner">
+          <t-grid column="5" gutter="20" border="{{false}}">
+            <t-grid-item
+              wx:for="{{quickEntries}}"
+              wx:for-item="item"
+              wx:key="text"
+              data-url="{{item.url}}"
+              bindtap="onQuickNavigate"
+            >
+              <view class="entry-icon">
+                <t-icon name="{{item.icon}}" size="32"></t-icon>
+              </view>
+              <view class="entry-text">{{item.text}}</view>
+            </t-grid-item>
+          </t-grid>
+        </view>
+      </view>
+
+      <view class="special-wrapper">
+        <view class="section-header">
+          <view class="section-title">活动专稿</view>
+        </view>
+        <view wx:if="{{specialLoading}}" class="record-loading">加载中...</view>
+        <block wx:elif="{{specialArticles.length}}">
+          <view class="special-list">
+            <view class="special-card" wx:for="{{specialArticles}}" wx:key="_id">
+              <view class="special-cover" wx:if="{{item.coverUrl}}">
+                <t-image src="{{item.coverUrl}}" mode="aspectFill" style="width: 100%; height: 100%;"></t-image>
+              </view>
+              <view class="special-cover placeholder" wx:else>
+                <view class="cover-placeholder">暂无封面</view>
+              </view>
+              <view class="special-body">
+                <view class="special-title">{{item.title}}</view>
+                <view class="special-desc">{{item.summary}}</view>
+                <view class="special-meta">
+                  <t-icon name="time" size="16"></t-icon>
+                  <text>截止 {{item.endDate}}</text>
+                </view>
+                <view class="special-actions">
+                  <t-button
+                    size="small"
+                    theme="primary"
+                    data-id="{{item._id}}"
+                    data-title="{{item.title}}"
+                    data-summary="{{item.summary}}"
+                    bindtap="onSpecialContribute"
+                    disabled="{{isShareMode}}"
+                  >
+                    {{isShareMode ? '前往小程序投稿' : '投稿'}}
+                  </t-button>
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+        <view wx:else class="empty-wrapper">
+          <t-empty description="暂无活动专稿"></t-empty>
+        </view>
+      </view>
+
+      <view class="records-wrapper">
+        <view wx:if="{{recordsLoading}}" class="record-loading">加载中...</view>
+        <block wx:elif="{{records.length}}">
+          <view class="section-header">
+            <view class="section-title">最新预约</view>
+          </view>
+          <swiper
+            class="records-swiper"
+            indicator-dots="{{records.length > 1}}"
+            circular="{{records.length > 1}}"
+            previous-margin="32rpx"
+            next-margin="32rpx"
+            interval="5000"
+            autoplay="{{records.length > 1}}"
+          >
+            <swiper-item wx:for="{{records}}" wx:for-item="item" wx:key="_id">
+              <view class="records-swiper__item">
+                <view class="record-card">
+                  <view class="record-cover" wx:if="{{item.coverUrl}}">
+                    <t-image
+                      src="{{item.coverUrl}}"
+                      mode="aspectFill"
+                      shape="round"
+                      style="width: 100%; height: 100%;"
+                    ></t-image>
+                  </view>
+                  <view class="record-cover placeholder" wx:else>
+                    <view class="cover-placeholder">暂无图片</view>
+                  </view>
+                  <view class="record-body">
+                    <view class="record-title">{{item.title}}</view>
+                    <view class="record-desc">{{item.description || '暂无描述信息'}} </view>
+                    <view class="record-meta" wx:if="{{item.location}}">
+                      <t-icon name="location" size="16"></t-icon>
+                      <text>{{item.location}}</text>
+                    </view>
+                    <view class="record-meta">
+                      <t-icon name="calendar" size="16"></t-icon>
+                      <text>{{item.date}} {{item.startTime}} - {{item.endTime}}</text>
+                    </view>
+                    <view class="record-meta">
+                      <t-icon name="group" size="16"></t-icon>
+                      <text wx:if="{{item.remaining === null}}">名额充足</text>
+                      <text wx:else>名额 {{item.remaining}} / {{item.quota}}</text>
+                    </view>
+                  </view>
+                  <view class="record-cta">
+                    <t-button
+                      size="small"
+                      theme="primary"
+                      data-id="{{item._id}}"
+                      bindtap="onReserveTap"
+                      disabled="{{item.remaining <= 0 || isShareMode}}"
+                    >
+                      {{isShareMode ? '前往小程序预约' : (item.remaining > 0 ? '预约' : '名额已满')}}
+                    </t-button>
+                  </view>
+                </view>
+              </view>
+            </swiper-item>
+          </swiper>
+        </block>
+        <view wx:else class="empty-wrapper">
+          <t-empty description="暂无预约发布"></t-empty>
+        </view>
+      </view>
+      <view class="section-header">
+        <view class="section-title">最新动态</view>
+      </view>
+    </view>
+
+    <t-back-top scrollTop="{{scrollTop}}" text="顶部"></t-back-top>
+    <t-toast id="t-toast"></t-toast>
+  </scroll-view>
+
+  <view
+    wx:if="{{adminDialogVisible}}"
+    class="admin-mask"
+    catchtouchmove="noop"
+    bindtap="noop"
+  >
+    <view class="admin-dialog" catchtap="noop">
+      <view class="admin-dialog__title">管理员身份校验</view>
+      <view class="admin-dialog__field">
+        <view class="admin-dialog__label">账号</view>
+        <t-input
+          value="{{adminForm.account}}"
+          placeholder="请输入管理员账号"
+          data-field="account"
+          bind:input="onAdminFieldInput"
+          bind:change="onAdminFieldChange"
+        ></t-input>
+      </view>
+      <view class="admin-dialog__field">
+        <view class="admin-dialog__label">密码</view>
+        <t-input
+          value="{{adminForm.password}}"
+          placeholder="请输入管理员密码"
+          type="password"
+          data-field="password"
+          bind:input="onAdminFieldInput"
+          bind:change="onAdminFieldChange"
+        ></t-input>
+      </view>
+      <view wx:if="{{adminError}}" class="admin-dialog__error">{{adminError}}</view>
+      <view class="admin-dialog__actions">
+        <t-button size="small" variant="outline" bindtap="onAdminDialogCancel">取消</t-button>
+        <t-button size="small" theme="primary" loading="{{adminSubmitting}}" bindtap="onAdminDialogConfirm">
+          验证
+        </t-button>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-nav" wx:if="{{!isShareMode}}">
+    <view
+      class="nav-item {{activeNav === 'home' ? 'nav-item--active' : ''}}"
+      data-key="home"
+      bindtap="onNavTap"
+    >
+      <t-icon name="home" size="44" class="nav-icon"></t-icon>
+      <view class="nav-label">首页</view>
+    </view>
+    <view
+      class="nav-item {{activeNav === 'reservation' ? 'nav-item--active' : ''}}"
+      data-key="reservation"
+      bindtap="onNavTap"
+    >
+      <t-icon name="calendar" size="44" class="nav-icon"></t-icon>
+      <view class="nav-label">云预约</view>
+    </view>
+    <view class="nav-center">
+      <view class="nav-center-button">
+        <view class="nav-center-text">
+          <text class="nav-center-main">美</text>
+          <text class="nav-center-sub">影视美育</text>
+        </view>
+      </view>
+    </view>
+    <view
+      class="nav-item {{activeNav === 'contribution' ? 'nav-item--active' : ''}}"
+      data-key="contribution"
+      bindtap="onNavTap"
+    >
+      <t-icon name="edit-1" size="44" class="nav-icon"></t-icon>
+      <view class="nav-label">云投稿</view>
+    </view>
+    <view
+      class="nav-item {{activeNav === 'profile' ? 'nav-item--active' : ''}}"
+      data-key="profile"
+      bindtap="onNavTap"
+    >
+      <t-icon name="user-circle" size="44" class="nav-icon"></t-icon>
+      <view class="nav-label">我的</view>
+    </view>
+  </view>
+</view>

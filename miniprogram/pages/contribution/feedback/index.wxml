@@ -1,0 +1,36 @@
+<view class="feedback-page">
+  <view class="feedback-card">
+    <view class="card-title">反馈信息</view>
+    <view class="form-field">
+      <view class="field-label">姓名</view>
+      <t-input
+        placeholder="请填写姓名"
+        value="{{form.name}}"
+        bind:change="onNameChange"
+        clearable
+      ></t-input>
+    </view>
+    <view class="form-field">
+      <view class="field-label">反馈内容</view>
+      <t-textarea
+        placeholder="请填写反馈内容，管理员可见"
+        value="{{form.content}}"
+        maxlength="500"
+        bind:change="onContentChange"
+      ></t-textarea>
+    </view>
+    <view class="hint">您的反馈管理员可见，您的每一条建议都值得被重视。</view>
+  </view>
+
+  <t-button
+    theme="primary"
+    block
+    class="submit-btn"
+    loading="{{submitting}}"
+    bindtap="onSubmit"
+  >
+    提交反馈
+  </t-button>
+</view>
+
+

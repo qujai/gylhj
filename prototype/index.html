@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>活动小程序原型方案</title>
+    <style>
+      :root {
+        color-scheme: light only;
+        --accent: #165dff;
+        --border: #dcdfe6;
+        --muted: #768094;
+        font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background: #f5f6f9;
+        color: #14171a;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0 0 12px;
+        font-weight: 600;
+      }
+      h1 {
+        font-size: 28px;
+      }
+      h2 {
+        font-size: 22px;
+        border-left: 4px solid var(--accent);
+        padding-left: 12px;
+        margin-top: 40px;
+      }
+      h3 {
+        font-size: 18px;
+        margin-top: 24px;
+      }
+      p {
+        margin: 0 0 8px;
+        line-height: 1.6;
+      }
+      ul {
+        margin: 8px 0 16px 20px;
+        line-height: 1.6;
+      }
+      .grid {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        margin-top: 16px;
+      }
+      .card {
+        background: #fff;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(14, 31, 53, 0.06);
+        border: 1px solid rgba(22, 93, 255, 0.08);
+      }
+      .phone-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px;
+        justify-content: center;
+        margin: 16px 0 24px;
+      }
+      .phone-title {
+        position: absolute;
+        top: 4px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 12px;
+        color: rgba(15, 23, 42, 0.55);
+        letter-spacing: 0.8px;
+      }
+      .phone {
+        position: relative;
+        width: 320px;
+        height: 640px;
+        margin: 16px auto;
+        border-radius: 32px;
+        border: 12px solid #0f172a;
+        background: #ffffff;
+        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
+        overflow: hidden;
+      }
+      .phone::before {
+        content: "";
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(148, 163, 184, 0.5);
+      }
+      .screen {
+        position: absolute;
+        inset: 28px 0 0;
+        display: flex;
+        flex-direction: column;
+        font-size: 14px;
+      }
+      .screen header {
+        padding: 12px 16px 8px;
+        border-bottom: 1px dashed rgba(148, 163, 184, 0.4);
+      }
+      .screen section {
+        padding: 12px 16px;
+        border-bottom: 1px dashed rgba(148, 163, 184, 0.4);
+      }
+      .screen section:last-child {
+        border-bottom: none;
+      }
+      .section-title {
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      .component {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 2px 6px;
+        border-radius: 6px;
+        border: 1px solid rgba(22, 93, 255, 0.25);
+        color: #165dff;
+        font-size: 12px;
+        margin: 2px 4px 2px 0;
+      }
+      .component strong {
+        font-weight: 600;
+      }
+      .flow {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 16px;
+        border-radius: 12px;
+        font-family: "JetBrains Mono", "Courier New", monospace;
+        overflow-x: auto;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+        font-size: 13px;
+      }
+      .table th,
+      .table td {
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        padding: 10px 12px;
+        text-align: left;
+      }
+      .table th {
+        background: rgba(22, 93, 255, 0.06);
+        color: #1f2937;
+      }
+      .tag {
+        display: inline-block;
+        background: rgba(22, 93, 255, 0.1);
+        color: #165dff;
+        border-radius: 20px;
+        padding: 2px 10px;
+        font-size: 12px;
+        margin-right: 6px;
+      }
+      footer {
+        margin-top: 40px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      header {
+        background: rgba(255, 247, 204, 0.95);
+        padding: 24px;
+        border-radius: 16px;
+        color: #14171a;
+        box-shadow: 0 10px 30px rgba(14, 31, 53, 0.08);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>活动小程序原型方案（TDesign Weixin）</h1>
+      <p>定位：为活动参与者与后台运营者提供“预告 · 云预约 · 云投稿”一体化体验。</p>
+      <p>设计基线：统一使用 TDesign Weixin 组件，满足微信小程序性能、安全规范。</p>
+    </header>
+
+    <h2>信息架构（IA）</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>小程序端</h3>
+        <ul>
+          <li><strong>首页</strong>：预告精选、快捷入口、消息提示。</li>
+          <li><strong>预告列表/详情</strong>：分类筛选、分享收藏、预约入口。</li>
+          <li><strong>云预约</strong>：表单填写、提交反馈、预约记录。</li>
+          <li><strong>云投稿</strong>：类型选择、内容上传、草稿/记录。</li>
+          <li><strong>个人中心</strong>：微信登录、消息、隐私与设置。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>后台运营端</h3>
+        <ul>
+          <li><strong>预约管理</strong>：增删改查、状态流转、批量导出。</li>
+          <li><strong>投稿管理</strong>：审核、标签分类、排序推荐。</li>
+          <li><strong>预告管理</strong>：创建、图文维护、发布排期。</li>
+          <li><strong>数据中心</strong>：预约/投稿统计、活动转化。</li>
+          <li><strong>系统设置</strong>：权限控制、通知策略、日志。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>核心页面原型</h2>
+    <h3>1. 首页（Home）</h3>
+    <div class="phone-row">
+      <div class="phone">
+        <div class="phone-title">首屏展示</div>
+        <div class="screen">
+          <section>
+            <div class="section-title">HEADER</div>
+            <span class="component">t-navbar</span>
+            <span class="component">t-icon</span>
+            <span class="component">t-avatar</span>
+            <p>左侧展示 logo + 标题“活动预告”，右侧为消息铃铛与已登录头像。</p>
+            <p>顶部 `t-notice-bar` 滚动公告：系统升级提示、热门活动快速入口。</p>
+          </section>
+          <section>
+            <div class="section-title">BANNER</div>
+            <span class="component"><strong>t-swiper</strong></span>
+            <span class="component">t-image</span>
+            <span class="component">t-button</span>
+            <p>三屏联播：主视觉、报名提醒、福利信息；每张卡片右下角浮动“立即预约”。</p>
+            <p>加载阶段显示 `t-skeleton` 骨架和渐进式模糊图。</p>
+          </section>
+          <section>
+            <div class="section-title">快捷入口</div>
+            <span class="component">t-grid</span>
+            <span class="component">t-icon</span>
+            <p>四宫格：预告列表 / 今日可预约 / 云投稿 / 活动回顾；支持运营后台动态配置。</p>
+          </section>
+          <section>
+            <div class="section-title">精选预告</div>
+            <span class="component">t-search</span>
+            <span class="component">t-tabs</span>
+            <span class="component">t-list</span>
+            <span class="component">t-card</span>
+            <span class="component">t-count-down</span>
+            <p>顶部搜索框支持关键字/标签检索；Tab：全部 / 线上 / 线下 / 即将截止。</p>
+            <p>卡片包含左图右文、亮点标签、剩余名额条、分享收藏按钮。</p>
+          </section>
+          <section>
+            <div class="section-title">底部导航</div>
+            <span class="component">t-tab-bar</span>
+            <p>四个主导航：主页 / 预告 / 投稿 / 我的；中央突出 CTA（+ 发布）。</p>
+          </section>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="phone-title">状态 / 反馈</div>
+        <div class="screen">
+          <section>
+            <div class="section-title">加载态</div>
+            <span class="component">t-skeleton</span>
+            <span class="component">t-loading</span>
+            <p>首屏显示 3 条骨架卡片；顶部下拉刷新配合 `t-loading` 覆盖层。</p>
+          </section>
+          <section>
+            <div class="section-title">筛选栏</div>
+            <span class="component">t-dropdown-menu</span>
+            <span class="component">t-checkbox-group</span>
+            <p>支持按时间、地点、类型、剩余名额筛选；最多选择 2 项，超限提示。</p>
+          </section>
+          <section>
+            <div class="section-title">空态 & 错误</div>
+            <span class="component">t-empty</span>
+            <span class="component">t-dialog</span>
+            <p>搜索无结果时推荐换关键词；网络异常弹出 `t-dialog`，提供重试。</p>
+          </section>
+          <section>
+            <div class="section-title">交互提示</div>
+            <span class="component">t-toast</span>
+            <span class="component">t-message</span>
+            <p>收藏成功：顶部提示“已添加至我的活动”；分享完成：展示成功状态。</p>
+          </section>
+          <section>
+            <div class="section-title">辅助模块</div>
+            <span class="component">t-fab</span>
+            <span class="component">t-back-top</span>
+            <p>右下角悬浮快捷键：发布投稿 / 返回顶部；夜间模式切换入口。</p>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h4>关键交互细化</h4>
+        <ul>
+          <li><strong>滑动体验</strong>：列表采用懒加载 + 虚拟列表；滚动到 80% 预加载下一页。</li>
+          <li><strong>分享流程</strong>：点击卡片右上角 `t-action-sheet`，支持海报分享与复制链接。</li>
+          <li><strong>提醒订阅</strong>：预约前引导用户订阅服务通知，使用 `t-popup` 描述权益。</li>
+          <li><strong>运营位</strong>：顶部可切换运营推广 Banner，支持后台投放优先级。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>内容与文案建议</h4>
+        <ul>
+          <li>搜索占位：<em>“搜活动主题 / 城市 / 标签”</em>。</li>
+          <li>卡片标签：`<span class="tag">新发布</span>` `<span class="tag">人气TOP</span>` `<span class="tag">报名中</span>`。</li>
+          <li>加载提示：<em>“正在为你加载最新活动...”</em>；空态按钮：“告诉我们你想看的活动”。</li>
+          <li>底部推荐：关联投稿入口文案“想分享活动？一键投稿”。</li>
+        </ul>
+      </div>
+    </div>
+    <ul>
+      <li><strong>性能</strong>：首页数据预拉取、图片 CDN 懒加载、缓存推荐区块；滚动首屏不超过 3s 渲染。</li>
+      <li><strong>埋点</strong>：记录 Banner 点击、卡片曝光、预约按钮点击、分享成功等行为，为运营优化提供依据。</li>
+      <li><strong>多端协同</strong>：支持从 H5 分享落地到小程序首页对应筛选项，保持上下文一致。</li>
+    </ul>
+
+    <h3>2. 预告详情（Notice Detail）</h3>
+    <div class="phone-row">
+      <div class="phone">
+        <div class="phone-title">信息展示</div>
+        <div class="screen">
+          <section>
+            <div class="section-title">头图 & 状态栏</div>
+            <span class="component">t-image</span>
+            <span class="component">t-badge</span>
+            <span class="component">t-icon</span>
+            <p>顶部大图支持点击预览；角标显示“报名中 / 截止倒计时”；右上角分享、收藏、提醒按钮。</p>
+          </section>
+          <section>
+            <div class="section-title">基础信息卡</div>
+            <span class="component">t-cell-group</span>
+            <span class="component">t-tag</span>
+            <p>包含：活动主题、副标题、主办方、适合人群；标签用于过滤（如“线上直播”）。</p>
+            <p>地点信息支持跳转地图；线上活动显示直播入口倒计时。</p>
+          </section>
+          <section>
+            <div class="section-title">亮点说明</div>
+            <span class="component">t-collapse</span>
+            <span class="component">t-list</span>
+            <p>亮点分组展示（嘉宾阵容、福利、独家资料）；折叠项默认展开第一条。</p>
+          </section>
+          <section>
+            <div class="section-title">日程安排</div>
+            <span class="component">t-timeline</span>
+            <span class="component">t-divider</span>
+            <p>时间轴展示签到、主题演讲、互动环节；支持导出日历 ICS。</p>
+          </section>
+          <section>
+            <div class="section-title">主行动区</div>
+            <span class="component">t-sticky</span>
+            <span class="component">t-button</span>
+            <span class="component">t-switch</span>
+            <p>底部固定 CTA：“立即预约”主按钮，“我要投稿”“关注活动”次按钮。</p>
+            <p>提醒开关默认关闭，启用后弹出 `t-popup` 提示“将发送预约通知”。</p>
+          </section>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="phone-title">互动 & 扩展</div>
+        <div class="screen">
+          <section>
+            <div class="section-title">报名信息</div>
+            <span class="component">t-progress</span>
+            <span class="component">t-tag</span>
+            <p>显示报名进度条（报名人数 / 上限），剩余席位低于 10 时 `t-tag` 加红提示。</p>
+          </section>
+          <section>
+            <div class="section-title">内容详情</div>
+            <span class="component">t-rich-text</span>
+            <span class="component">t-divider</span>
+            <p>支持图文排版、内嵌视频；外链下载资料使用 `t-link`，需二次确认。</p>
+          </section>
+          <section>
+            <div class="section-title">常见问题</div>
+            <span class="component">t-accordion</span>
+            <span class="component">t-icon</span>
+            <p>FAQ 列表：报名资格、注意事项、取消政策；支持一键复制服务号。</p>
+          </section>
+          <section>
+            <div class="section-title">互动区</div>
+            <span class="component">t-comment</span>
+            <span class="component">t-rate</span>
+            <p>用户可提问，主办方后台回复；往期评分展示平均分与评论数。</p>
+          </section>
+          <section>
+            <div class="section-title">相关推荐</div>
+            <span class="component">t-grid</span>
+            <span class="component">t-swipe-cell</span>
+            <p>左滑可快速预约类似活动；支持“加入心愿单”功能。</p>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h4>数据字段映射</h4>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>字段</th>
+              <th>展示位置</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>eventTitle</td>
+              <td>头图下主标题</td>
+              <td>最多 24 字，超出省略号 + 查看更多</td>
+            </tr>
+            <tr>
+              <td>eventTimeRange</td>
+              <td>基础信息卡</td>
+              <td>提供“加入日历”按钮，调用系统日历</td>
+            </tr>
+            <tr>
+              <td>quota / quotaLeft</td>
+              <td>报名信息区</td>
+              <td>动态进度条、余量提示</td>
+            </tr>
+            <tr>
+              <td>highlights[]</td>
+              <td>亮点折叠</td>
+              <td>支持图文混排，最多 5 条</td>
+            </tr>
+            <tr>
+              <td>attachments[]</td>
+              <td>资料下载区</td>
+              <td>需记录文件类型、大小、下载权限</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h4>交互与安全要点</h4>
+        <ul>
+          <li>预约按钮需检测登录与手机号授权，未授权时弹出登录流程，引导语“登录后方可预约”。</li>
+          <li>外链跳转使用 `t-dialog` 再确认，注明将打开第三方页面，保障安全。</li>
+          <li>收藏/提醒状态与云端同步，失败时通过 `t-toast` 提示并允许重试。</li>
+          <li>评论区需要内容审核，提交后显示“审核中”标签；敏感词检测在云函数完成。</li>
+        </ul>
+      </div>
+    </div>
+    <p><strong>安全提示</strong>：预约需微信授权手机号，提示使用场景；资料下载接入权限校验与水印；提交成功前再次确认隐私政策。</p>
+
+    <h3>3. 云预约流程</h3>
+    <div class="phone-row">
+      <div class="phone">
+        <div class="phone-title">步骤 1 · 基础信息</div>
+        <div class="screen">
+          <section>
+            <div class="section-title">表单顶部</div>
+            <span class="component">t-steps</span>
+            <span class="component">t-alert</span>
+            <p>步骤指示：填写信息 → 确认提交 → 完成；顶部提示报名须知。</p>
+          </section>
+          <section>
+            <div class="section-title">个人信息</div>
+            <span class="component">t-form</span>
+            <span class="component">t-input</span>
+            <span class="component">t-cell</span>
+            <p>姓名、手机号、公司/学校；手机号支持自动填充微信绑定号码。</p>
+            <p>校验失败时 `t-input` 底部红色错误文案。</p>
+          </section>
+          <section>
+            <div class="section-title">场次选择</div>
+            <span class="component">t-date-time-picker</span>
+            <span class="component">t-picker</span>
+            <p>支持多场次，下拉展示剩余席位；并列展示地点/会议室。</p>
+          </section>
+          <section>
+            <div class="section-title">人数与需求</div>
+            <span class="component">t-stepper</span>
+            <span class="component">t-textarea</span>
+            <p>带队人数选择，超出配额展示提示；备注可填写特殊需求。</p>
+          </section>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="phone-title">步骤 2 · 确认提交</div>
+        <div class="screen">
+          <section>
+            <div class="section-title">信息确认</div>
+            <span class="component">t-card</span>
+            <span class="component">t-divider</span>
+            <p>将已填写信息汇总展示，支持“立即编辑”返回上一步。</p>
+          </section>
+          <section>
+            <div class="section-title">提醒设置</div>
+            <span class="component">t-switch</span>
+            <span class="component">t-checkbox</span>
+            <p>选择提醒方式（服务通知/短信/邮箱），默认勾选服务通知。</p>
+          </section>
+          <section>
+            <div class="section-title">协议确认</div>
+            <span class="component">t-checkbox</span>
+            <span class="component">t-link</span>
+            <p>勾选同意《预约须知》《隐私政策》，未勾选禁用提交按钮。</p>
+          </section>
+          <section>
+            <div class="section-title">提交按钮</div>
+            <span class="component">t-button</span>
+            <span class="component">t-loading</span>
+            <p>点击后按钮进入加载态；若额满，弹出 `t-dialog` 提示可加入候补。</p>
+          </section>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="phone-title">步骤 3 · 结果 & 记录</div>
+        <div class="screen">
+          <section>
+            <div class="section-title">提交结果</div>
+            <span class="component">t-result</span>
+            <span class="component">t-icon</span>
+            <p>成功态展示勾图标、预约编号、日程添加按钮；失败态友好说明。</p>
+          </section>
+          <section>
+            <div class="section-title">预约记录</div>
+            <span class="component">t-list</span>
+            <span class="component">t-tag</span>
+            <p>每条记录展示时间、场次、状态；待审核标橙、已确认标蓝、已取消标灰。</p>
+          </section>
+          <section>
+            <div class="section-title">记录详情</div>
+            <span class="component">t-drawer</span>
+            <span class="component">t-qrcode</span>
+            <p>点击记录进入侧滑详情，提供签到二维码、取消预约、修改人数入口。</p>
+          </section>
+          <section>
+            <div class="section-title">消息同步</div>
+            <span class="component">t-notice-bar</span>
+            <span class="component">t-badge</span>
+            <p>顶部展示最新通知：审核结果、提醒成功；未读数叠加在“我的” Tab。</p>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h4>校验 & 异常处理</h4>
+        <ul>
+          <li>手机号、邮箱使用正则校验；错误提示采用红色 `t-message`，并滚动至错误位置。</li>
+          <li>场次满员：触发候补流程，展示 `t-popup` 询问是否加入候补队列。</li>
+          <li>取消预约：提前 2 小时内限制取消，弹出二次确认对话框。</li>
+          <li>多端同步：后台更新状态后即时推送服务通知，并刷新列表。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>后台联动</h4>
+        <ul>
+          <li>提交后云函数写入 `reservation` 表，状态默认 `pending`；运营审核可改 `approved`/`rejected`。</li>
+          <li>后台操作通过 WebSocket/云消息发送状态变更，前端监听更新 `t-badge`。</li>
+          <li>导出预约单时生成 CSV/Excel，支持按日期、活动过滤；下载前需权限校验。</li>
+          <li>日志记录预约提交、修改、取消的操作者、时间戳、来源渠道。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>4. 云投稿流程</h3>
+    <div class="phone-row">
+      <div class="phone">
+        <div class="phone-title">步骤 1 · 类型选择</div>
+        <div class="screen">
+          <section>
+            <div class="section-title">引导页</div>
+            <span class="component">t-steps</span>
+            <span class="component">t-alert</span>
+            <p>Step：选择类型 → 填写内容 → 上传附件 → 预览提交；顶部提示投稿规范。</p>
+          </section>
+          <section>
+            <div class="section-title">投稿类型</div>
+            <span class="component">t-radio</span>
+            <span class="component">t-description</span>
+            <p>可选：活动报道 / 新闻稿 / 资料上传 / 反馈建议；每项附格式说明。</p>
+          </section>
+          <section>
+            <div class="section-title">授权声明</div>
+            <span class="component">t-checkbox</span>
+            <span class="component">t-popup</span>
+            <p>确认授权内容使用权；未勾选无法进入下一步。</p>
+          </section>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="phone-title">步骤 2 · 内容编辑</div>
+        <div class="screen">
+          <section>
+            <div class="section-title">标题 & 摘要</div>
+            <span class="component">t-form</span>
+            <span class="component">t-input</span>
+            <p>标题字数 8-30，摘要 30-120 字；支持模板快捷填充。</p>
+          </section>
+          <section>
+            <div class="section-title">正文编辑</div>
+            <span class="component">t-textarea</span>
+            <span class="component">t-rich-text</span>
+            <p>可切换 Markdown 与所见即所得；字数上限 5000，实时显示统计。</p>
+          </section>
+          <section>
+            <div class="section-title">标签 & 关联活动</div>
+            <span class="component">t-tag-input</span>
+            <span class="component">t-picker</span>
+            <p>标签最多 5 个；请选择关联活动/预告，方便后台匹配。</p>
+          </section>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="phone-title">步骤 3 · 上传 & 提交</div>
+        <div class="screen">
+          <section>
+            <div class="section-title">文件上传</div>
+            <span class="component">t-upload</span>
+            <span class="component">t-progress</span>
+            <p>支持图片/视频/文档；单文件 ≤ 50MB，采用分片上传，进度实时显示。</p>
+          </section>
+          <section>
+            <div class="section-title">预览确认</div>
+            <span class="component">t-image-viewer</span>
+            <span class="component">t-card</span>
+            <p>预览主图、正文布局；可返回编辑或保存草稿。</p>
+          </section>
+          <section>
+            <div class="section-title">提交状态</div>
+            <span class="component">t-button</span>
+            <span class="component">t-toast</span>
+            <p>提交后显示“投稿已提交，等待审核”；失败时弹出错误提示与客服入口。</p>
+          </section>
+          <section>
+            <div class="section-title">草稿管理</div>
+            <span class="component">t-collapse</span>
+            <span class="component">t-list</span>
+            <p>草稿自动保存（每 10 秒）；可手动重命名、删除。</p>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h4>投稿记录 & 审核反馈</h4>
+        <span class="component">t-table</span>
+        <span class="component">t-tag</span>
+        <span class="component">t-drawer</span>
+        <ul>
+          <li>列表字段：投稿标题、类型、提交时间、状态、审核人。</li>
+          <li>状态值：审核中 / 已发布 / 需修改 / 已驳回；不同颜色标签区分。</li>
+          <li>驳回详情在 `t-drawer` 展示，包括审核意见、参考范例。</li>
+          <li>支持复制投稿链接、查看阅读数据（需权限）。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>内容安全策略</h4>
+        <ul>
+          <li>文本提交前调用内容安全接口，命中敏感词直接提示并高亮对应位置。</li>
+          <li>文件上传完成后触发云函数进行校验；审核中提示“文件安全检测中”。</li>
+          <li>暴露给运营的修改记录需保留版本号与操作日志，可一键回滚。</li>
+          <li>用户可在“我的投稿”撤回稿件；后台同步更新状态并标记原因。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>跨端协同</h4>
+        <ul>
+          <li>支持从 PC 端继续编辑：扫码登录后拉取草稿，保持实时同步。</li>
+          <li>投稿发布时间与预告联动：审核通过后可选立即发布或定时发布。</li>
+          <li>自动生成投稿海报，展示 `t-dialog` 供用户保存分享。</li>
+          <li>运营可在后台给优秀投稿打标签，回流到小程序首页展示。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>5. 个人中心（My）</h3>
+    <div class="phone-row">
+      <div class="phone">
+        <div class="phone-title">已登录状态</div>
+        <div class="screen">
+          <section>
+            <div class="section-title">头部信息</div>
+            <span class="component">t-avatar</span>
+            <span class="component">t-cell</span>
+            <p>展示昵称、身份标签（普通用户/运营）；点击头像进入资料编辑。</p>
+            <p>显示账号绑定状态：手机号、邮箱；未绑定项呈灰色按钮提示“去绑定”。</p>
+          </section>
+          <section>
+            <div 
+              class="section-title"
+            >快捷入口</div>
+            <span class="component">t-list</span>
+            <span class="component">t-icon</span>
+            <p>列表项：我的预约（含未读红点） / 我的投稿 / 消息中心 / 收藏的活动 / 草稿箱。</p>
+          </section>
+          <section>
+            <div class="section-title">服务能力</div>
+            <span class="component">t-card</span>
+            <span class="component">t-button</span>
+            <p>提供客服入口、FAQ、意见反馈；反馈按钮弹出 `t-dialog` 填写问题。</p>
+          </section>
+          <section>
+            <div class="section-title">系统提示</div>
+            <span class="component">t-notice-bar</span>
+            <span class="component">t-message</span>
+            <p>展示最新审核结果、预约提醒；支持跳转到对应记录。</p>
+          </section>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="phone-title">未登录 / 安全</div>
+        <div class="screen">
+          <section>
+            <div class="section-title">登录引导</div>
+            <span class="component">t-empty</span>
+            <span class="component">t-button</span>
+            <p>展示“登录后同步预约与投稿记录”；CTA 使用 `t-button` primary。</p>
+          </section>
+          <section>
+            <div class="section-title">授权弹窗</div>
+            <span class="component">t-dialog</span>
+            <p>说明收集信息目的：保存预约、投稿记录；提供“仅登录”和“同时绑定手机号”选项。</p>
+          </section>
+          <section>
+            <div class="section-title">隐私设置</div>
+            <span class="component">t-cell-group</span>
+            <span class="component">t-switch</span>
+            <p>允许关闭营销通知、删除账号数据、管理授权；删除账号需二次确认。</p>
+          </section>
+          <section>
+            <div class="section-title">安全提示</div>
+            <span class="component">t-alert</span>
+            <p>提醒用户：账号与微信绑定，勿告知他人验证码；提供安全中心链接。</p>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h4>消息中心细化</h4>
+        <ul>
+          <li>使用 `t-tabs` 区分预约通知 / 投稿审核 / 系统消息；每条消息可标记已读。</li>
+          <li>支持一键清空已读，操作需弹出二次确认以防误删。</li>
+          <li>进入消息详情展示完整文案与操作按钮（如“查看预约单”）。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>账号安全策略</h4>
+        <ul>
+          <li>敏感操作（解绑手机号、删除账号）需短信验证，结合 `t-dialog` 输入验证码。</li>
+          <li>定期提醒用户更新密码 / 检查授权，通过 `t-message` Channel 推送。</li>
+          <li>记录登陆设备与时间，提供异常登录提醒，支持单次退出其他设备。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>后台管理端结构</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>模块</th>
+          <th>核心界面</th>
+          <th>TDesign 组件</th>
+          <th>关键操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>预约管理</td>
+          <td>预约列表、详情弹窗、导出面板</td>
+          <td>t-table、t-pagination、t-dialog、t-date-picker</td>
+          <td>筛选、批量审核、导出 CSV、状态同步</td>
+        </tr>
+        <tr>
+          <td>投稿管理</td>
+          <td>投稿审核台、附件预览、排序管理</td>
+          <td>t-table、t-drawer、t-upload、t-tag</td>
+          <td>驳回/通过、标签维护、优先级调整</td>
+        </tr>
+        <tr>
+          <td>预告管理</td>
+          <td>预告编辑器、排期日历</td>
+          <td>t-form、t-rich-text、t-calendar</td>
+          <td>图文编辑、定时发布、版本记录</td>
+        </tr>
+        <tr>
+          <td>数据中心</td>
+          <td>概览仪表盘、趋势图</td>
+          <td>t-card、t-chart、t-tabs</td>
+          <td>查看关键指标、导出报表</td>
+        </tr>
+        <tr>
+          <td>系统设置</td>
+          <td>角色权限、通知策略、操作日志</td>
+          <td>t-tree、t-checkbox、t-log</td>
+          <td>分配权限、配置提醒、异常追踪</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="grid">
+      <div class="card">
+        <h4>预约管理页面布局</h4>
+        <ul>
+          <li>左侧筛选栏：日期范围、活动、多状态、多渠道（小程序/PC/现场）。</li>
+          <li>中部列表：`t-table` 固定首列展示预约人信息，右侧浮动操作列含审核、导出、备注。</li>
+          <li>顶部工具栏：批量操作、导出、分配负责人、字段显示配置。</li>
+          <li>详情侧边栏：通过 `t-drawer` 展示用户填写信息、签到二维码、操作日志。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>投稿审核工作流</h4>
+        <ul>
+          <li>审核列表支持自定义视图（待审核/进行中/我的审核）；可设置自动抢单或指派。</li>
+          <li>审核面板包含原稿预览、附件下载、历史版本比对、审核意见输入框。</li>
+          <li>支持快速标签：优选、推荐首页、需修改；标签结果同步到前台展示。</li>
+          <li>审核通过后可一键生成分享海报，或推送到指定预告详情页。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>权限与日志</h4>
+        <ul>
+          <li>角色：超级管理员 / 内容管理员 / 审核员 / 数据分析；对应功能权限矩阵。</li>
+          <li>操作日志：记录模块、动作、操作者、时间、结果；支持导出与按条件检索。</li>
+          <li>敏感字段（手机号、邮箱）查看需二次验证，操作同时触发告警。</li>
+          <li>支持 IP 白名单、两步验证；异常登录自动锁定并通知管理员。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>关键流程示意</h2>
+    <div class="flow">
+预约流程
+┌─ 用户进入预告详情（检查活动状态）
+│   └→ 点击“立即预约” `t-button`
+│       └→ 拉起预约表单 `t-form`
+│             ├ 填写信息（实时校验）
+│             ├ 约束提示（人数、时间段）
+│             └→ 提交 → `t-loading` → 成功 `t-toast`
+│                    └→ 跳转结果页 `t-result`
+│                          └→ 查看预约记录 `t-list`
+└─ 云函数写入 pending → 运营审核（approve / reject）
+    ├→ Approve：生成签到码 → 推送通知 → 日历同步
+    └→ Reject：记录原因 → 触发 `t-toast` + 私信 → 可引导重新预约
+
+投稿流程
+┌─ 首页快捷入口 / 详情页 CTA
+│   └→ 选择投稿类型 `t-steps`
+│       └→ 填写内容 + 上传 `t-upload`
+│             ├ 自动保存草稿
+│             └→ 提交 → 审核中 `t-tag`
+└─ 后台审核 → 多级审批（可选协同）
+    ├→ 驳回：返回修改建议、标注重点段落
+    ├→ 修改后再审：保留版本号 diff
+    └→ 通过：选择发布渠道 → 同步到预告详情 → 生成分享海报
+
+ 后台登录与权限
+ ┌─ 管理员访问控制台 → 微信扫码 / 账号密码登录
+ │   └→ 二次验证（短信 / 企业微信）
+ │       └→ 权限检查（角色、IP 白名单）
+ └→ 进入仪表盘 → 关键指标提醒（预约数、投稿数、待审核）
+    </div>
+
+    <h2>性能策略</h2>
+    <ul>
+      <li><span class="tag">首屏加载</span> 云函数预取首页数据，使用轻量化自定义骨架；组件分包，延迟加载重资源。</li>
+      <li><span class="tag">图片优化</span> CDN 缓存 + 压缩；`t-image` 占位；`image` 组件 `lazy-load`。</li>
+      <li><span class="tag">上传优化</span> 支持分片上传、断点续传；文件大小与格式校验。</li>
+      <li><span class="tag">滚动体验</span> 虚拟列表、数据分页，避免一次性渲染过多卡片。</li>
+    </ul>
+
+    <h2>安全与合规</h2>
+    <ul>
+      <li><span class="tag">微信登录</span> 使用 `wx.login` + `wx.getUserProfile`，明确授权用途，拒绝后提供降级体验。</li>
+      <li><span class="tag">隐私策略</span> 内置《隐私政策》《用户协议》，支持用户撤回授权、注销账号。</li>
+      <li><span class="tag">数据安全</span> 云函数校验权限；敏感信息加密存储；限制运营导出权限。</li>
+      <li><span class="tag">操作日志</span> 后台操作留痕，异常行为提醒。</li>
+    </ul>
+
+    <h2>后续建议</h2>
+    <ul>
+      <li>基于此原型在 Figma/墨刀绘制高保真界面，统一 TDesign 视觉样式。</li>
+      <li>梳理 API 接口与数据模型，明确预约/投稿字段与状态机。</li>
+      <li>搭建小程序工程，引入 TDesign Weixin，验证核心流程交互演示。</li>
+      <li>规划灰度上线策略，收集首批用户反馈优先优化性能。</li>
+    </ul>
+
+    <footer>© 2025 活动小程序原型方案 · 基于 TDesign Weixin 组件库</footer>
+  </body>
+</html>
+

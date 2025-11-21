@@ -1,0 +1,66 @@
+<view class="detail-page" wx:if="{{!loading}}">
+  <view class="info-card">
+    <view class="info-header">
+      <view class="info-title">{{record.title}}</view>
+      <view class="info-status {{record.status}}">{{statusText}}</view>
+    </view>
+    
+    <!-- 专稿信息 -->
+    <view class="info-section special-article" wx:if="{{record.specialArticle}}">
+      <view class="section-title">所属专稿</view>
+      <view class="special-article-card">
+        <view class="special-article-title">{{record.specialArticle.title}}</view>
+        <view class="special-article-desc" wx:if="{{record.specialArticle.summary}}">
+          {{record.specialArticle.summary}}
+        </view>
+        <view class="special-article-meta" wx:if="{{record.specialArticle.endDate}}">
+          <t-icon name="time" size="16"></t-icon>
+          <text>截止日期：{{record.specialArticle.endDate}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="info-meta">
+      <t-icon name="time" size="20"></t-icon>
+      <text>{{record.createdAt}}</text>
+    </view>
+    <view class="info-meta">
+      <t-icon name="user" size="20"></t-icon>
+      <text>{{record.name}}</text>
+    </view>
+    <view class="info-meta">
+      <t-icon name="school" size="20"></t-icon>
+      <text>{{record.gradeClass}}</text>
+    </view>
+    <view class="info-meta">
+      <t-icon name="phone" size="20"></t-icon>
+      <text>{{record.phone}}</text>
+    </view>
+    <view class="info-section">
+      <view class="section-title">投稿描述</view>
+      <view class="section-content">{{record.description || '暂无描述'}}</view>
+    </view>
+    <view class="info-section" wx:if="{{record.files.length}}">
+      <view class="section-title">素材列表</view>
+      <view class="file-list">
+        <view
+          class="file-chip"
+          wx:for="{{record.files}}"
+          wx:key="fileID"
+          data-index="{{index}}"
+          bindtap="onPreviewFile"
+        >
+          <t-icon name="attachment" size="18"></t-icon>
+          <text>{{item.name || '附件'}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="info-section" wx:if="{{record.reviewerRemark}}">
+      <view class="section-title">审核备注</view>
+      <view class="section-content">{{record.reviewerRemark}}</view>
+    </view>
+  </view>
+</view>
+<view class="loading" wx:else>加载中...</view>
+
+

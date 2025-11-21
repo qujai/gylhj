@@ -1,0 +1,35 @@
+<view class="menu-page">
+  <view class="menu-hero">
+    <view class="hero-badge">云投稿</view>
+    <view class="hero-title">记录校园灵感，开启创作之旅</view>
+    <view class="hero-desc">日常投稿 / 活动专稿 / 奖项申报，一站式提交</view>
+    <view class="hero-tips">
+      <view class="hero-dot"></view>
+      <text>建议先在“投稿记录”中查看进度，再进行新的提交</text>
+    </view>
+  </view>
+
+  <view class="menu-content">
+    <view class="menu-grid">
+      <block wx:for="{{menuItems}}" wx:key="text">
+        <view class="menu-item" bindtap="onMenuItemTap" data-url="{{item.url}}" data-text="{{item.text}}">
+          <view class="menu-icon">
+            <t-icon name="{{item.icon}}" size="44"></t-icon>
+          </view>
+          <view class="menu-text">{{item.text}}</view>
+        </view>
+      </block>
+      <view class="menu-item placeholder" wx:if="{{needPlaceholder}}"></view>
+    </view>
+
+    <view class="record-wrapper">
+      <view class="menu-item record-card" bindtap="onRecordTap">
+        <view class="menu-icon">
+          <t-icon name="view-list" size="44"></t-icon>
+        </view>
+        <view class="menu-text">投稿记录</view>
+      </view>
+    </view>
+  </view>
+</view>
+

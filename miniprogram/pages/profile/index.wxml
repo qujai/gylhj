@@ -1,0 +1,51 @@
+<view class="profile-page">
+  <t-navbar
+    fixed
+    placeholder
+    leftArrow
+    bind:click-left="onBack"
+    background="#C75A4E"
+    titleStyle="color: #ffffff"
+  ></t-navbar>
+  <view class="profile-header">
+    <view class="profile-avatar" bindtap="onAvatarTap">
+      <image
+        wx:if="{{user.avatar}}"
+        src="{{user.avatar}}"
+        class="avatar-image"
+        mode="aspectFill"
+      ></image>
+      <view wx:else class="avatar-placeholder">
+        {{user.loggedIn ? '设置头像' : '点击登录'}}
+      </view>
+    </view>
+    <view class="profile-name">{{user.nickname}}</view>
+    <t-button
+      wx:if="{{!user.loggedIn}}"
+      theme="primary"
+      shape="round"
+      size="small"
+      bindtap="onLogin"
+    >
+      微信登录
+    </t-button>
+    <view wx:else class="profile-welcome">已登录，可随时管理个人信息</view>
+  </view>
+
+  <view class="profile-buttons">
+    <view
+      class="profile-button"
+      wx:for="{{actionButtons}}"
+      wx:key="label"
+      data-label="{{item}}"
+      bindtap="onActionTap"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <view class="profile-footer-slogan">·光影留痕间·</view>
+
+  <t-toast id="profile-toast"></t-toast>
+</view>
+

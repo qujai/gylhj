@@ -1,0 +1,126 @@
+<view class="settings-page">
+  <t-navbar
+    left-arrow
+    fixed
+    placeholder
+    bind:left-click="onBack"
+    background="#C75A4E"
+    titleStyle="color: #ffffff"
+    title="预约时间配置"
+  ></t-navbar>
+
+  <scroll-view class="content" scroll-y>
+    <!-- 日期选择区域 -->
+    <view class="section-card">
+      <view class="section-title">选择日期</view>
+      <view class="calendar-section">
+        <view class="calendar-header">
+          <view class="week-day" wx:for="{{weekDates}}" wx:key="date" wx:for-index="idx">
+            <view class="day-name">{{item.day}}</view>
+            <view 
+              class="day-date {{idx === selectedDateIndex ? 'selected' : ''}} {{item.enabled ? 'enabled' : ''}}"
+              bindtap="onDateTap"
+              data-index="{{idx}}"
+            >
+              <text class="date-label">{{item.label}}</text>
+              <text class="date-hint" wx:if="{{item.enabled}}">开放</text>
+              <text class="date-hint" wx:else>-</text>
+            </view>
+          </view>
+        </view>
+        
+        <view class="selected-date-bar" wx:if="{{selectedDate}}">
+          <t-icon name="calendar" size="20"></t-icon>
+          <text>{{selectedDate}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 日期配置区域 -->
+    <view class="section-card" wx:if="{{selectedDate && selectedDateIndex >= 0}}">
+      <view class="section-title">日期配置</view>
+      <view class="config-field">
+        <view class="config-label">启用此日期</view>
+        <t-switch 
+          value="{{weekDates[selectedDateIndex].enabled}}"
+          bind:change="onDateEnabledChange"
+        ></t-switch>
+      </view>
+    </view>
+
+    <!-- 时间段配置区域 -->
+    <view class="section-card" wx:if="{{selectedDate && weekDates[selectedDateIndex].enabled}}">
+      <view class="section-title">时间段配置</view>
+      <view class="time-slots-list">
+        <view 
+          class="time-slot-config-item {{!item.enabled ? 'disabled' : ''}}"
+          wx:for="{{currentTimeSlots}}"
+          wx:key="id"
+          wx:for-index="idx"
+        >
+          <view class="slot-config-header">
+            <view class="slot-time-range">{{item.start}} - {{item.end}}</view>
+            <view class="slot-config-actions">
+              <t-switch 
+                value="{{item.enabled}}"
+                bind:change="onTimeSlotEnabledChange"
+                data-index="{{idx}}"
+              ></t-switch>
+            </view>
+          </view>
+          <view class="slot-config-body" wx:if="{{item.enabled}}">
+            <view class="quota-config">
+              <view class="quota-label">可预约人数</view>
+              <t-stepper 
+                value="{{item.quota}}"
+                min="0"
+                max="100"
+                bind:change="onQuotaChange"
+                data-index="{{idx}}"
+              ></t-stepper>
+            </view>
+          </view>
+          <view class="slot-config-footer">
+            <t-button 
+              size="small" 
+              variant="outline" 
+              theme="danger"
+              bindtap="onDeleteTimeSlot"
+              data-index="{{idx}}"
+            >删除</t-button>
+          </view>
+        </view>
+      </view>
+      
+      <view class="add-slot-section">
+        <t-button 
+          theme="primary" 
+          variant="outline" 
+          size="small"
+          bindtap="onAddTimeSlot"
+        >
+          <t-icon name="add" size="18" slot="icon"></t-icon>
+          添加时间段
+        </t-button>
+      </view>
+    </view>
+
+    <view class="empty-hint" wx:if="{{selectedDate && !weekDates[selectedDateIndex].enabled}}">
+      <t-empty description="请先启用此日期才能配置时间段"></t-empty>
+    </view>
+  </scroll-view>
+
+  <view class="action-bar">
+    <t-button 
+      theme="primary" 
+      loading="{{saving}}" 
+      bindtap="onSave" 
+      block
+    >
+      保存配置
+    </t-button>
+  </view>
+
+  <t-toast id="settings-toast"></t-toast>
+</view>
+

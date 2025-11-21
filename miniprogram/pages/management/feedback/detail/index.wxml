@@ -1,0 +1,28 @@
+<view class="detail-page" wx:if="{{!loading}}">
+  <view class="info-card">
+    <view class="info-header">
+      <view class="name">{{record.name}}</view>
+      <view class="date">{{record.createdAt}}</view>
+    </view>
+    <view class="section-title">反馈内容</view>
+    <view class="section-content">{{record.content}}</view>
+    <view class="hint">本条反馈仅管理员可见</view>
+  </view>
+</view>
+<view class="loading" wx:else>加载中...</view>
+
+<view class="detail-page" wx:if="{{!loading}}">
+  <view class="detail-card">
+    <view class="detail-header">
+      <view class="detail-name">{{record.name}}</view>
+      <view class="detail-date">{{record.createdAt}}</view>
+    </view>
+    <view class="detail-section">
+      <view class="section-title">反馈内容</view>
+      <view class="section-content">{{record.content}}</view>
+    </view>
+  </view>
+</view>
+<view class="loading" wx:else>加载中...</view>
+
+

@@ -1,0 +1,177 @@
+<view class="page">
+  <t-tabs value="{{activeTab}}" bind:change="onTabChange">
+    <t-tab-panel value="publish" label="发布专稿"></t-tab-panel>
+    <t-tab-panel value="manage" label="专稿管理"></t-tab-panel>
+    <t-tab-panel value="article" label="日常稿件"></t-tab-panel>
+  </t-tabs>
+
+  <block wx:if="{{activeTab === 'publish'}}">
+    <scroll-view class="content" scroll-y>
+    <view class="section-card">
+      <view class="section-title">专稿信息</view>
+      <view class="form-field">
+        <view class="field-label">专稿主题</view>
+        <t-input
+          value="{{form.title}}"
+          placeholder="请输入活动专稿主题"
+          clearable
+          bind:change="onFieldChange"
+          data-field="title"
+        ></t-input>
+      </view>
+      <view class="form-field textarea">
+        <view class="field-label">基本信息</view>
+        <t-textarea
+          value="{{form.summary}}"
+          placeholder="补充活动亮点、参与须知等基本信息"
+          maxlength="800"
+          bind:change="onFieldChange"
+          data-field="summary"
+        ></t-textarea>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title">封面素材</view>
+      <view class="upload-tip">建议上传 1 张封面图</view>
+      <t-upload
+        files="{{uploadFiles}}"
+        media-type="['image', 'video', 'file']"
+        max="1"
+        bind:success="onUploadSuccess"
+        bind:remove="onUploadRemove"
+      ></t-upload>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title">结束日期</view>
+      <view class="form-field" bindtap="showDatePicker">
+        <view class="field-label">结束日期</view>
+        <t-input value="{{form.endDate}}" placeholder="请选择结束日期" readonly></t-input>
+      </view>
+    </view>
+  </scroll-view>
+
+    <view class="action-bar">
+      <t-button theme="primary" loading="{{submitting}}" bindtap="onSubmit">发布专稿</t-button>
+    </view>
+  </block>
+
+  <block wx:elif="{{activeTab === 'manage'}}">
+    <scroll-view class="content" scroll-y>
+      <view wx:if="{{articlesLoading}}" class="article-loading">加载中...</view>
+      <block wx:elif="{{articles.length}}">
+        <view class="article-list">
+          <view class="article-item" wx:for="{{articles}}" wx:key="_id" bindtap="onArticleTap" data-id="{{item._id}}" data-title="{{item.title}}">
+            <view class="article-item__cover" wx:if="{{item.coverUrl}}">
+              <t-image src="{{item.coverUrl}}" mode="aspectFill" style="width: 100%; height: 100%;"></t-image>
+            </view>
+            <view class="article-item__cover placeholder" wx:else>
+              <view class="cover-placeholder">暂无封面</view>
+            </view>
+            <view class="article-item__body">
+              <view class="article-item__title">{{item.title}}</view>
+              <view class="article-item__desc">{{item.summary}}</view>
+              <view class="article-item__meta">
+                <t-icon name="time" size="16"></t-icon>
+                <text>截止 {{item.endDate}}</text>
+              </view>
+            </view>
+            <view class="article-item__actions" catchtap="onDeleteArticle" data-id="{{item._id}}">
+              <t-button size="small" theme="danger" data-id="{{item._id}}" bindtap="onDeleteArticle">删除</t-button>
+            </view>
+          </view>
+        </view>
+      </block>
+      <view wx:else class="empty-wrapper">
+        <t-empty description="暂无专稿记录"></t-empty>
+      </view>
+    </scroll-view>
+  </block>
+
+  <block wx:else>
+    <scroll-view class="content" scroll-y>
+      <view class="export-section" wx:if="{{contributions.length && !contributionsLoading}}">
+        <t-button theme="primary" bindtap="onExportAll" loading="{{exporting}}">
+          <t-icon name="download" size="18" slot="icon"></t-icon>
+          一键导出全部附件
+        </t-button>
+      </view>
+      <view wx:if="{{contributionsLoading}}" class="article-loading">加载中...</view>
+      <block wx:elif="{{contributions.length}}">
+        <view class="contribution-list">
+          <view class="contribution-item" wx:for="{{contributions}}" wx:key="_id" bindtap="onContributionTap" data-id="{{item._id}}">
+            <view class="contribution-item__header">
+              <view class="contribution-item__title">{{item.title}}</view>
+              <view class="contribution-item__status" data-status="{{item.status}}">
+                <block wx:if="{{item.status === 'pending'}}">已提交</block>
+                <block wx:elif="{{item.status === 'approved'}}">已通过</block>
+                <block wx:elif="{{item.status === 'rejected'}}">已驳回</block>
+                <block wx:else>{{item.status}}</block>
+              </view>
+            </view>
+            <view class="contribution-item__meta">
+              <text class="contribution-item__author">{{item.name}}</text>
+              <text class="contribution-item__class">{{item.gradeClass}}</text>
+              <text class="contribution-item__phone">{{item.phone}}</text>
+            </view>
+            <view class="contribution-item__desc" wx:if="{{item.description}}">{{item.description}}</view>
+            <view class="contribution-item__footer">
+              <view class="contribution-item__time">
+                <t-icon name="time" size="16"></t-icon>
+                <text>{{item.createdAt}}</text>
+              </view>
+              <view class="contribution-item__files" wx:if="{{item.files && item.files.length}}">
+                <text>已上传 {{item.files.length}} 个文件</text>
+              </view>
+            </view>
+            <view class="contribution-item__remark" wx:if="{{item.reviewerRemark}}">
+              <text class="remark-label">审核意见：</text>
+              <text class="remark-content">{{item.reviewerRemark}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+      <view wx:else class="empty-wrapper">
+        <t-empty description="暂无投稿记录"></t-empty>
+      </view>
+    </scroll-view>
+  </block>
+
+  <t-date-time-picker
+    visible="{{datePickerVisible}}"
+    mode="date"
+    format="YYYY-MM-DD"
+    value="{{datePickerValue}}"
+    bind:change="onDateConfirm"
+    bind:cancel="hideDatePicker"
+    bind:close="hideDatePicker"
+  ></t-date-time-picker>
+
+  <!-- 导出对话框 -->
+  <view class="export-dialog-mask" wx:if="{{exportDialogVisible}}" bindtap="onExportDialogClose">
+    <view class="export-dialog" catchtap="">
+      <view class="export-dialog__title">导出成功</view>
+      <view class="export-dialog__content">
+        <view class="export-info">
+          <text>共导出 {{exportContributionCount}} 条投稿记录，{{exportFileCount}} 个文件</text>
+        </view>
+        <view class="export-link-section">
+          <view class="export-link-label">下载链接（有效期2小时）：</view>
+          <view class="export-link-box">
+            <text class="export-link-text" selectable>{{exportDownloadURL}}</text>
+          </view>
+        </view>
+        <view class="export-tip">
+          <text>请复制链接到浏览器中打开下载压缩包</text>
+        </view>
+      </view>
+      <view class="export-dialog__actions">
+        <t-button theme="primary" bindtap="onCopyDownloadLink">复制链接</t-button>
+        <t-button bindtap="onExportDialogClose">关闭</t-button>
+      </view>
+    </view>
+  </view>
+
+  <t-toast id="special-toast"></t-toast>
+</view>

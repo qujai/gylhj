@@ -1,0 +1,99 @@
+.edit-page {
+  min-height: 100vh;
+  padding: 48rpx 36rpx 120rpx;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #fef9ec 0%, #f7f2e8 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 40rpx;
+}
+
+.section {
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 36rpx 32rpx;
+  box-shadow: 0 20rpx 40rpx rgba(83, 52, 0, 0.08);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #5c4300;
+  margin-bottom: 28rpx;
+}
+
+.avatar-picker {
+  position: relative;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.12);
+  border: 4rpx solid rgba(212, 175, 55, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.avatar-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.avatar-placeholder {
+  color: rgba(92, 67, 0, 0.6);
+  font-size: 26rpx;
+  letter-spacing: 4rpx;
+}
+
+.avatar-mask {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 26rpx;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid rgba(92, 67, 0, 0.06);
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.label {
+  width: 140rpx;
+  font-size: 28rpx;
+  color: #5c4300;
+}
+
+input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #2f1c00;
+}
+
+input::placeholder {
+  color: rgba(92, 67, 0, 0.4);
+}
+
+.submit-button {
+  margin-top: auto;
+  background: linear-gradient(180deg, #f5d481 0%, #d4af37 100%);
+  color: #5c4300;
+  font-size: 32rpx;
+  font-weight: 600;
+  letter-spacing: 6rpx;
+  border-radius: 999rpx;
+  border: none;
+}
+

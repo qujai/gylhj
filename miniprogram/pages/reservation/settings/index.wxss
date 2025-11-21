@@ -1,0 +1,228 @@
+.settings-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.content {
+  height: calc(100vh - 88rpx);
+  padding-bottom: 120rpx;
+}
+
+.section-card {
+  background: #ffffff;
+  margin: 24rpx;
+  padding: 32rpx;
+  border-radius: 28rpx;
+  box-shadow: 0 18rpx 40rpx rgba(15, 23, 42, 0.06);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 24rpx;
+}
+
+/* 日历样式 */
+.calendar-section {
+  margin-bottom: 24rpx;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 24rpx;
+  padding: 20rpx 0;
+}
+
+.week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  flex: 1;
+}
+
+.day-name {
+  font-size: 22rpx;
+  color: #64748b;
+  margin-bottom: 8rpx;
+}
+
+.week-day:nth-child(6) .day-name {
+  color: #f59e0b;
+}
+
+.week-day:nth-child(7) .day-name {
+  color: #ef4444;
+}
+
+.day-date {
+  width: 90rpx;
+  height: 90rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  border: 2rpx solid transparent;
+  background: #f8f9fa;
+  position: relative;
+  cursor: pointer;
+}
+
+.day-date.selected {
+  border: 2rpx solid #165dff;
+  background: #ffffff;
+}
+
+.day-date.enabled {
+  background: #e0f2fe;
+}
+
+.day-date.selected.enabled {
+  background: #dbeafe;
+  border-color: #165dff;
+}
+
+.date-label {
+  font-size: 26rpx;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.day-date.selected .date-label {
+  color: #165dff;
+  font-weight: 600;
+}
+
+.date-hint {
+  font-size: 20rpx;
+  margin-top: 6rpx;
+  color: #64748b;
+}
+
+.day-date.selected .date-hint {
+  color: #165dff;
+  font-size: 20rpx;
+}
+
+.day-date.enabled .date-hint {
+  color: #0369a1;
+}
+
+.selected-date-bar {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 20rpx 24rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #1f2937;
+}
+
+/* 配置字段样式 */
+.config-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+}
+
+.config-label {
+  font-size: 28rpx;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+/* 时间段配置样式 */
+.time-slots-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.time-slot-config-item {
+  padding: 24rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  border: 2rpx solid #e5e7eb;
+}
+
+.time-slot-config-item.disabled {
+  opacity: 0.6;
+}
+
+.slot-config-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.slot-time-range {
+  font-size: 28rpx;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.slot-config-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.slot-config-body {
+  padding: 16rpx 0;
+  border-top: 1rpx solid #e5e7eb;
+}
+
+.quota-config {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+}
+
+.quota-label {
+  font-size: 26rpx;
+  color: #475569;
+}
+
+.slot-config-footer {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #e5e7eb;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.add-slot-section {
+  margin-top: 24rpx;
+  padding-top: 24rpx;
+  border-top: 2rpx solid #e5e7eb;
+}
+
+.empty-hint {
+  margin: 24rpx;
+  padding: 40rpx;
+  background: #ffffff;
+  border-radius: 28rpx;
+}
+
+.action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24rpx;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 -12rpx 32rpx rgba(15, 23, 42, 0.08);
+  z-index: 100;
+}
+
+.action-bar t-button {
+  width: 100%;
+}
+

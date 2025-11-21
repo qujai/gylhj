@@ -1,0 +1,259 @@
+<view class="page">
+  <t-navbar
+    left-arrow
+    fixed
+    placeholder
+    bind:click-left="onBack"
+    background="#F4B6A8"
+    titleStyle="color: #ffffff"
+    title="云管理预约"
+  ></t-navbar>
+
+  <t-tabs value="{{activeTab}}" bind:change="onTabChange">
+    <t-tab-panel value="publish" label="发布预约"></t-tab-panel>
+    <t-tab-panel value="manage" label="预约管理"></t-tab-panel>
+    <t-tab-panel value="others" label="其他预约"></t-tab-panel>
+  </t-tabs>
+
+  <block wx:if="{{activeTab === 'publish'}}">
+    <scroll-view class="content" scroll-y>
+      <t-notice-bar
+        theme="info"
+        content="发布预约前请填写基础信息并上传展示图片"
+      ></t-notice-bar>
+
+      <view class="section-card">
+        <view class="section-title">预约信息</view>
+        <view class="form-field">
+          <view class="field-label">预约事项</view>
+          <t-input
+            value="{{form.title}}"
+            placeholder="请输入发布的预约事项"
+            clearable
+            bind:change="onFieldChange"
+            data-field="title"
+          ></t-input>
+        </view>
+        <view class="form-field textarea">
+          <view class="field-label">事项描述</view>
+          <t-textarea
+            value="{{form.description}}"
+            placeholder="补充活动亮点、参与须知等信息"
+            maxlength="500"
+            bind:change="onFieldChange"
+            data-field="description"
+          ></t-textarea>
+        </view>
+        <view class="form-field">
+          <view class="field-label">活动地点</view>
+          <t-input
+            value="{{form.location}}"
+            placeholder="请输入活动地点，如 XX 楼 / 线上直播"
+            clearable
+            bind:change="onFieldChange"
+            data-field="location"
+          ></t-input>
+        </view>
+      </view>
+
+      <view class="section-card">
+        <view class="section-title">封面素材</view>
+        <view class="upload-tip">建议上传 1 张封面图</view>
+        <t-upload
+          files="{{uploadFiles}}"
+          media-type="{{uploadMediaType}}"
+          max="{{uploadMax}}"
+          bind:success="onUploadSuccess"
+          bind:remove="onUploadRemove"
+        ></t-upload>
+      </view>
+
+      <view class="section-card">
+        <view class="section-title">时间与名额</view>
+        <view class="form-field" bindtap="showDatePicker">
+          <view class="field-label">预约日期</view>
+          <t-input
+            value="{{form.date}}"
+            placeholder="请选择预约日期"
+            readonly
+          ></t-input>
+        </view>
+        <view class="form-row">
+          <view class="time-field" bindtap="showStartPicker">
+            <view class="field-label">开始时间</view>
+            <t-input
+              value="{{form.startTime}}"
+              placeholder="请选择开始时间"
+              readonly
+            ></t-input>
+          </view>
+          <view class="time-field" bindtap="showEndPicker">
+            <view class="field-label">结束时间</view>
+            <t-input
+              value="{{form.endTime}}"
+              placeholder="请选择结束时间"
+              readonly
+            ></t-input>
+          </view>
+        </view>
+        <view class="form-field">
+          <view class="field-label">预约名额</view>
+          <t-stepper value="{{form.quota}}" min="1" max="999" bind:change="onQuotaChange"></t-stepper>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="action-bar">
+      <t-button variant="outline" bindtap="onReset">重置</t-button>
+      <t-button theme="primary" loading="{{submitting}}" bindtap="onSubmit">发布预约</t-button>
+    </view>
+  </block>
+
+  <block wx:elif="{{activeTab === 'manage'}}">
+    <scroll-view class="content" scroll-y>
+      <view wx:if="{{recordsLoading}}" class="record-loading">加载中...</view>
+      <block wx:elif="{{records.length}}">
+        <view class="record-list">
+          <view
+            class="record-item"
+            wx:for="{{records}}"
+            wx:key="_id"
+            bindtap="onRecordTap"
+            data-id="{{item._id}}"
+            data-title="{{item.title}}"
+          >
+            <view class="record-item__cover" wx:if="{{item.coverUrl}}">
+              <t-image src="{{item.coverUrl}}" mode="aspectFill" style="width: 100%; height: 100%;"></t-image>
+            </view>
+            <view class="record-item__cover placeholder" wx:else>
+              <view class="cover-placeholder">暂无图片</view>
+            </view>
+            <view class="record-item__body">
+              <view class="record-item__title">{{item.title}}</view>
+              <view class="record-item__desc">{{item.description || '暂无描述'}}</view>
+              <view class="record-item__meta">
+                <t-icon name="calendar" size="16"></t-icon>
+                <text>{{item.date}} {{item.startTime}} - {{item.endTime}}</text>
+              </view>
+              <view class="record-item__meta">
+                <t-icon name="group" size="16"></t-icon>
+                <text wx:if="{{item.remaining === null}}">名额充足</text>
+                <text wx:else>名额 {{item.remaining}} / {{item.quota}}</text>
+              </view>
+            </view>
+            <view class="record-item__actions">
+              <t-button size="small" theme="danger" data-id="{{item._id}}" catchtap="onDeleteRecord">删除</t-button>
+            </view>
+          </view>
+        </view>
+      </block>
+      <view wx:else class="empty-wrapper">
+        <t-empty description="暂无预约记录"></t-empty>
+      </view>
+    </scroll-view>
+  </block>
+
+  <block wx:elif="{{activeTab === 'others'}}">
+    <scroll-view class="content" scroll-y>
+      <view wx:if="{{otherLoading}}" class="record-loading">加载中...</view>
+      <block wx:elif="{{otherReservations.length}}">
+        <view class="other-list">
+          <view class="other-card" wx:for="{{otherReservations}}" wx:key="id">
+            <view class="other-card__header">
+              <view class="other-card__title">
+                {{item.title}}
+                <t-tag size="small" theme="{{item.type === 'daily' ? 'primary' : 'warning'}}" variant="light">
+                  {{item.type === 'daily' ? '日常预约' : '紧急增项'}}
+                </t-tag>
+              </view>
+              <view class="other-card__actions">
+                <t-tag size="small" theme="{{item.statusTheme}}" variant="light">
+                  {{item.statusText}}
+                </t-tag>
+                <t-button
+                  wx:if="{{item.status === 'pending'}}"
+                  size="small"
+                  theme="primary"
+                  variant="outline"
+                  loading="{{handlingOtherId === item.id}}"
+                  catchtap="onOtherHandled"
+                  data-id="{{item.id}}"
+                >
+                  标记已处理
+                </t-button>
+                <t-button
+                  wx:if="{{item.status !== 'pending'}}"
+                  size="small"
+                  theme="danger"
+                  variant="outline"
+                  loading="{{deletingOtherId === item.id}}"
+                  catchtap="onOtherDelete"
+                  data-id="{{item.id}}"
+                >
+                  删除
+                </t-button>
+              </view>
+            </view>
+            <view class="other-card__body">
+              <view class="card-meta">
+                <t-icon name="time" size="16"></t-icon>
+                <text>{{item.datetime}}</text>
+              </view>
+              <view class="card-meta">
+                <t-icon name="user" size="16"></t-icon>
+                <text>预约人：{{item.name || '匿名'}}</text>
+              </view>
+              <view class="card-meta" wx:if="{{item.phone}}">
+                <t-icon name="phone" size="16"></t-icon>
+                <text>联系电话：{{item.phone}}</text>
+              </view>
+              <view class="card-meta" wx:if="{{item.code}}">
+                <t-icon name="qrcode" size="16"></t-icon>
+                <text>预约编号：{{item.code}}</text>
+              </view>
+              <view class="card-meta" wx:if="{{item.createdAtDisplay}}">
+                <t-icon name="calendar" size="16"></t-icon>
+                <text>提交时间：{{item.createdAtDisplay}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+      <view wx:else class="empty-wrapper">
+        <t-empty description="暂无日常或紧急预约记录"></t-empty>
+      </view>
+    </scroll-view>
+  </block>
+
+  <t-picker
+    visible="{{startPickerVisible}}"
+    bind:change="onStartPickerChange"
+    bind:cancel="hideStartPicker"
+    bind:close="hideStartPicker"
+  >
+    <t-picker-item options="{{hourOptions}}" value="{{startPickerValue[0]}}"></t-picker-item>
+    <t-picker-item options="{{minuteOptions}}" value="{{startPickerValue[1]}}"></t-picker-item>
+  </t-picker>
+
+  <t-picker
+    visible="{{endPickerVisible}}"
+    bind:change="onEndPickerChange"
+    bind:cancel="hideEndPicker"
+    bind:close="hideEndPicker"
+  >
+    <t-picker-item options="{{hourOptions}}" value="{{endPickerValue[0]}}"></t-picker-item>
+    <t-picker-item options="{{minuteOptions}}" value="{{endPickerValue[1]}}"></t-picker-item>
+  </t-picker>
+
+  <t-date-time-picker
+    visible="{{datePickerVisible}}"
+    mode="date"
+    value="{{datePickerValue}}"
+    format="YYYY-MM-DD"
+    bind:change="onDateConfirm"
+    bind:cancel="hideDatePicker"
+    bind:close="hideDatePicker"
+  ></t-date-time-picker>
+
+  <t-toast id="publisher-toast"></t-toast>
+</view>

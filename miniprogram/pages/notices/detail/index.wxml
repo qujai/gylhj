@@ -1,0 +1,149 @@
+<view class="page">
+  <t-navbar
+    left-arrow
+    fixed
+    placeholder
+    bind:left-click="onBack"
+    background="#C75A4E"
+    titleStyle="color: #ffffff"
+  ></t-navbar>
+
+  <scroll-view class="content" scroll-y>
+    <view class="hero-card">
+      <t-image class="hero-image" src="{{notice.cover}}" mode="aspectFill"></t-image>
+      <view class="hero-tags" wx:if="{{notice.tags && notice.tags.length}}">
+        <t-tag
+          wx:for="{{notice.tags}}"
+          wx:key="tag"
+          theme="primary"
+          variant="dark"
+          size="small"
+        >{{item}}</t-tag>
+      </view>
+      <view class="hero-share">
+        <t-button variant="text" icon="share" open-type="share"></t-button>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-header">
+        <view class="section-title">活动概览</view>
+        <t-tag theme="primary" size="small" variant="light-outline">{{notice.category}}</t-tag>
+      </view>
+      <view class="section-summary">{{notice.summary}}</view>
+      <t-cell-group theme="card">
+        <t-cell title="活动时间" note="{{notice.datetime}}">
+          <t-icon slot="left-icon" name="time" size="20"></t-icon>
+        </t-cell>
+        <t-cell title="活动地点" note="{{notice.location}}" bindtap="onOpenLocation">
+          <t-icon slot="left-icon" name="location" size="20"></t-icon>
+          <t-icon slot="right-icon" name="chevron-right" size="18"></t-icon>
+        </t-cell>
+        <t-cell title="主办方" note="{{notice.organizer}}">
+          <t-icon slot="left-icon" name="building" size="20"></t-icon>
+        </t-cell>
+        <t-cell title="适合人群" note="{{notice.target}}">
+          <t-icon slot="left-icon" name="usergroup" size="20"></t-icon>
+        </t-cell>
+      </t-cell-group>
+    </view>
+
+    <view class="section-card">
+      <view class="section-header">
+        <view class="section-title">报名进度</view>
+        <view class="section-meta">剩余名额 {{notice.capacity - notice.booked}} / {{notice.capacity}}</view>
+      </view>
+      <t-progress percentage="{{progressPercentage}}" theme="primary"></t-progress>
+      <view class="remind-row">
+        <view class="remind-text">开场前 1 小时提醒我</view>
+        <t-switch value="{{reminderEnabled}}" bind:change="onReminderChange"></t-switch>
+      </view>
+    </view>
+
+    <view class="section-card" wx:if="{{notice.highlights && notice.highlights.length}}">
+      <view class="section-title">活动亮点</view>
+      <t-collapse value="{{activeHighlightIds}}" bind:change="onHighlightChange">
+        <t-collapse-panel
+          wx:for="{{notice.highlights}}"
+          wx:key="id"
+          value="{{item.id}}"
+          header="{{item.title}}"
+        >
+          <view class="collapse-content">{{item.description}}</view>
+        </t-collapse-panel>
+      </t-collapse>
+    </view>
+
+    <view class="section-card" wx:if="{{notice.schedule && notice.schedule.length}}">
+      <view class="section-title">日程安排</view>
+      <view class="schedule-list">
+        <view class="schedule-item" wx:for="{{notice.schedule}}" wx:key="time">
+          <view class="schedule-time">{{item.time}}</view>
+          <view class="schedule-body">
+            <view class="schedule-title">{{item.title}}</view>
+            <view class="schedule-desc">{{item.desc}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-card" wx:if="{{notice.attachments && notice.attachments.length}}">
+      <view class="section-title">资料下载</view>
+      <t-cell-group theme="card">
+        <t-cell
+          wx:for="{{notice.attachments}}"
+          wx:key="id"
+          title="{{item.name}}"
+          description="{{item.size}}"
+          arrow
+          data-id="{{item.id}}"
+          bindtap="onPreviewAttachment"
+        >
+          <t-icon slot="left-icon" name="file" size="20"></t-icon>
+        </t-cell>
+      </t-cell-group>
+    </view>
+
+    <view class="section-card" wx:if="{{notice.faqs && notice.faqs.length}}">
+      <view class="section-title">常见问题</view>
+      <t-collapse value="{{activeFaqIds}}" bind:change="onFaqChange">
+        <t-collapse-panel
+          wx:for="{{notice.faqs}}"
+          wx:key="id"
+          value="{{item.id}}"
+          header="{{item.question}}"
+        >
+          <view slot="content" class="faq-content">{{item.answer}}</view>
+        </t-collapse-panel>
+      </t-collapse>
+    </view>
+
+    <view class="section-card" wx:if="{{notice.recommend && notice.recommend.length}}">
+      <view class="section-title">相关推荐</view>
+      <view class="recommend-list">
+        <view
+          class="recommend-item"
+          wx:for="{{notice.recommend}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onNavigateRecommend"
+        >
+          <t-image src="{{item.cover}}" mode="aspectFill"></t-image>
+          <view class="recommend-info">
+            <view class="recommend-title">{{item.title}}</view>
+            <view class="recommend-time">{{item.datetime}}</view>
+          </view>
+          <t-icon name="chevron-right" size="18"></t-icon>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="action-bar">
+    <t-button variant="outline" theme="primary" bindtap="onClickContribution">我要投稿</t-button>
+    <t-button theme="primary" bindtap="onClickReserve">立即预约</t-button>
+  </view>
+
+  <t-toast id="detail-toast"></t-toast>
+</view>
+

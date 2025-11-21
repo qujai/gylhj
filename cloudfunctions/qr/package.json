@@ -1,0 +1,11 @@
+{
+  "name": "qr",
+  "version": "1.0.0",
+  "description": "Generate mini program code using native HTTP",
+  "main": "index.js",
+  "dependencies": {
+    "qrcode": "^1.5.3",
+    "wx-server-sdk": "latest"
+  }
+}
+
